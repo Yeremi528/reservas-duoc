@@ -1,24 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+import HotelBookingScreen from './pages/home';
+import LoginScreen from './pages/login';
+import RegisterScreen from './pages/register';
+import RoomsView from './pages/rooms';
+import RoomDetail from './pages/room';
+import ProfileView from './pages/profile';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<HotelBookingScreen />} />
+        <Route path="/login" element={<LoginScreen />} />
+        <Route path="/register" element={<RegisterScreen/>} />
+        <Route path="/rooms" element={<RoomsView/>} />
+        <Route path="/room" element={<RoomDetail/>} />
+        <Route path="/profile" element={<ProfileView />} />
+      </Routes>
+    </Router>
   );
 }
 
